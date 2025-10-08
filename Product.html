@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Package Tracking & Delivery Details Form</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f4f4f4;
+        }
+        h1 {
+            text-align: center;
+            color: #333;
+        }
+        .section {
+            background: white;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        .section h2 {
+            color: #007bff;
+            border-bottom: 2px solid #007bff;
+            padding-bottom: 10px;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            color: #555;
+        }
+        input, select {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 15px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+        input[type="date"], input[type="datetime-local"] {
+            padding: 8px;
+        }
+        button {
+            background-color: #007bff;
+            color: white;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            width: 100%;
+            font-size: 16px;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+        .emoji {
+            font-size: 1.5em;
+            margin-right: 10px;
+        }
+    </style>
+</head>
+<body>
+    <h1><span class="emoji">🚚</span>Package Tracking & Delivery Details</h1>
+    
+    <form id="trackingForm">
+        <div class="section">
+            <h2>📦 Tracking & Delivery Details</h2>
+            
+            <label for="trackingId">Tracking ID / AWB Number</label>
+            <input type="text" id="trackingId" name="trackingId" required placeholder="Enter tracking ID or AWB number">
+            
+            <label for="courierPartner">Courier Partner</label>
+            <select id="courierPartner" name="courierPartner" required>
+                <option value="">Select a courier</option>
+                <option value="BlueDart">BlueDart</option>
+                <option value="Delhivery">Delhivery</option>
+                <option value="Ekart">Ekart</option>
+                <option value="Other">Other</option>
+            </select>
+            
+            <label for="currentStatus">Current Status</label>
+            <select id="currentStatus" name="currentStatus" required>
+                <option value="">Select status</option>
+                <option value="Order Confirmed">Order Confirmed</option>
+                <option value="Packed">Packed</option>
+                <option value="Shipped">Shipped</option>
+                <option value="Out for Delivery">Out for Delivery</option>
+                <option value="Delivered">Delivered</option>
+            </select>
+            
+            <label for="lastUpdated">Last Updated Time</label>
+            <input type="datetime-local" id="lastUpdated" name="lastUpdated" required>
+            
+            <label for="expectedDelivery">Expected Delivery Date</label>
+            <input type="date" id="expectedDelivery" name="expectedDelivery" required>
+            
+            <label for="actualDelivery">Actual Delivery Date (once delivered)</label>
+            <input type="date" id="actualDelivery" name="actualDelivery">
+        </div>
+        
+        <div class="section">
+            <h2>📍 Location Updates</h2>
+            
+            <label for="dispatchLocation">Dispatch Location</label>
+            <input type="text" id="dispatchLocation" name="dispatchLocation" required placeholder="e.g., Warehouse in Mumbai">
+            
+            <label for="currentLocation">Current Location / Hub</label>
+            <input type="text" id="currentLocation" name="currentLocation" required placeholder="e.g., Sorting Hub in Delhi">
+            
+            <label for="destination">Destination City / Pincode</label>
+            <input type="text" id="destination" name="destination" required placeholder="e.g., Bangalore - 560001">
+        </div>
+        
+        <button type="submit">Submit Tracking Details</button>
+    </form>
+
+    <script>
+        // Simple form submission handler (logs to console for demo; replace with actual submission logic)
+        document.getElementById('trackingForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const formData = new FormData(this);
+            console.log('Form Data:', Object.fromEntries(formData));
+            alert('Tracking details submitted! Successfully');
+        });
+    </script>
+</body>
+</html>
